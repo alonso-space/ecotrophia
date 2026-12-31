@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://c4mcq1uejfcb6"]
+
+[ext_resource type="Script" uid="uid://wx5c3skjc46a" path="res://scripts/nutrient.gd" id="1_gp2ly"]
+
+[sub_resource type="StandardMaterial3D" id="mat"]
+albedo_color = Color(1, 1, 0, 1)
+emission_enabled = true
+emission = Color(1, 1, 0, 1)
+
+[sub_resource type="SphereMesh" id="mesh"]
+material = SubResource("mat")
+radius = 0.2
+height = 0.4
+
+[sub_resource type="SphereShape3D" id="shape"]
+radius = 0.2
+
+[node name="Nutrient" type="Area3D" unique_id=2126914650]
+script = ExtResource("1_gp2ly")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1836165258]
+mesh = SubResource("mesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=304556694]
+shape = SubResource("shape")

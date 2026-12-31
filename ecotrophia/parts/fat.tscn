@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c7nsirje2h5de"]
 
 [ext_resource type="PackedScene" uid="uid://bkwsrlbggph3" path="res://scenes/cell.tscn" id="1"]
 
@@ -8,13 +8,11 @@ albedo_color = Color(0.95, 0.92, 0.82, 1)
 [sub_resource type="BoxMesh" id="mesh"]
 material = SubResource("mat")
 
-[node name="Fat" instance=ExtResource("1")]
-hp = 15.0
-speed = -0.2
-agility = -5.0
-energy = 35.0
-energy_consumption = 0.05
-dna_cost = 2
+[node name="Fat" unique_id=1683623903 instance=ExtResource("1")]
+hp = 1.0
+speed = -1.0
+agility = -1.0
+energy = 16.0
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." index="0" unique_id=2022405516]
 mesh = SubResource("mesh")

@@ -1,8 +1,13 @@
+
 class_name Creature
 extends CharacterBody3D
+
+@onready var camera: Camera3D = $Camera3D
+
 ## Cuerpo compartido por jugador y bots: arma las células y se mueve.
 
 enum CellType { MOUTH, SPIKE, MUSCLE, FAT }
+
 const CELL_SCENES := {
 	CellType.MOUTH: preload("res://parts/mouth.tscn"),
 	CellType.SPIKE: preload("res://parts/spike.tscn"),
@@ -11,30 +16,35 @@ const CELL_SCENES := {
 }
 
 const STATS: Array[String] = [
-	"hp", "speed", "agility", "energy_consumption",
-	"energy", "regeneration", "vision_range", "dna_cost",
+	"hp", "speed", "turning", "consumption",
+	"energy", "regeneration", "vision", "dna",
 ]
 
-@export var base_speed := 4.0
-var stats := {}  # suma de los stats de todas las células
-var direction := Vector3.ZERO  # la decide un controlador
-# Cada casilla de la grilla dice qué célula hay en ella
+@export var base_speed: int = 10
+@export var base_turning: int = 10
+
+var stats := {}
+var movement: float = 0.0
+var rotation_input: float = 0.0
+
 var cells := {
-	Vector2i(0, -1): CellType.MOUTH,
-	Vector2i(0, 0): CellType.FAT,
-	Vector2i(-1, 0): CellType.SPIKE,
-	Vector2i(1, 0): CellType.SPIKE,
-	Vector2i(0, 1): CellType.MUSCLE,
+	Vector2i(0, 0): CellType.MOUTH,
 }
 
 
 func _ready() -> void:
-	motion_mode = CharacterBody3D.MOTION_MODE_FLOATING  # vista desde arriba
+	motion_mode = CharacterBody3D.MOTION_MODE_FLOATING
+
+	camera.top_level = true
+	camera.global_rotation = Vector3(deg_to_rad(-90), 0.0, 0.0)
+
 	for stat in STATS:
-		stats[stat] = 0.0
+		stats[stat] = 0
+
 	for cell: Vector2i in cells:
 		add_cell(cell, cells[cell])
-	print(stats)  # temporal: para revisar los totales en Output
+
+	print(stats)
 
 
 func add_cell(cell: Vector2i, type: CellType) -> void:
@@ -43,17 +53,29 @@ func add_cell(cell: Vector2i, type: CellType) -> void:
 	var part: Cell = CELL_SCENES[type].instantiate()
 	part.position = offset
 	add_child(part)
+
 	for stat in STATS:
 		stats[stat] += part.get(stat)
 
-	# La colisión debe ser hija directa del CharacterBody3D
 	var collision := CollisionShape3D.new()
-	collision.shape = BoxShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = Vector3.ONE
+	collision.shape = shape
 	collision.position = offset
 	add_child(collision)
 
+func _process(_delta: float) -> void:
+	camera.global_position = global_position + Vector3(0, 20, 0)
+	
+func _physics_process(delta: float) -> void:
+	
+	var turn_speed: float = (base_turning + int(stats["turning"])) * 9.0
 
-func _physics_process(_delta: float) -> void:
-	# limit_length: ningún controlador puede superar la velocidad máxima
-	velocity = direction.limit_length(1.0) * maxf(base_speed + stats["speed"], 1.0)
+	rotate_y(deg_to_rad(rotation_input * turn_speed * delta))
+
+	var current_speed: float = maxf(base_speed + int(stats["speed"]), 0.0)
+
+	var forward := -global_transform.basis.z
+	velocity = forward * movement * current_speed
+
 	move_and_slide()
