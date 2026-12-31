@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dtmfob2sbvn4a"]
+
+[ext_resource type="Script" uid="uid://c3jjpml2p1fj6" path="res://scripts/creature.gd" id="1_upmfi"]
+
+[node name="Creature" type="CharacterBody3D" unique_id=330643705]
+script = ExtResource("1_upmfi")

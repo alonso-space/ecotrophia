@@ -1,8 +1,6 @@
 [gd_scene format=3 uid="uid://upsne7msuawl"]
 
-[ext_resource type="Script" uid="uid://3p1e46wjqxc4" path="res://player.gd" id="1_a202f"]
-
-[sub_resource type="SphereMesh" id="SphereMesh_4xowi"]
+[ext_resource type="PackedScene" uid="uid://bhbmug28ij12m" path="res://scenes/player.tscn" id="1_player"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_a202f"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -21,13 +19,7 @@ albedo_color = Color(0.1404718, 0.27090988, 0.51171875, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_4xowi"]
 size = Vector3(100, 1, 100)
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_a202f"]
-
 [node name="Node3D" type="Node3D" unique_id=1559638994]
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1150782375]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6313548, 0, 0)
-mesh = SubResource("SphereMesh_4xowi")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=611334301]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
@@ -41,15 +33,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 material_override = SubResource("StandardMaterial3D_4xowi")
 mesh = SubResource("BoxMesh_4xowi")
 
-[node name="Player" type="CharacterBody3D" parent="." unique_id=1946423731]
-script = ExtResource("1_a202f")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Player" unique_id=1517838058]
-mesh = SubResource("SphereMesh_4xowi")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1254045629]
-shape = SubResource("SphereShape3D_a202f")
-
-[node name="Camera3D" type="Camera3D" parent="Player" unique_id=911370852]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 10, 0)
-current = true
+[node name="Player" parent="." instance=ExtResource("1_player")]
