@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://bkwsrlbggph3" path="res://scenes/cell.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/parts/mouth.gd" id="2"]
+
+[sub_resource type="StandardMaterial3D" id="mat"]
+albedo_color = Color(0.95, 0.8, 0.15, 1)
+
+[sub_resource type="BoxMesh" id="mesh"]
+material = SubResource("mat")
+
+[sub_resource type="BoxShape3D" id="shape"]
+size = Vector3(1.2, 1.2, 1.2)
+
+[node name="Mouth" instance=ExtResource("1")]
+script = ExtResource("2")
+energy_consumption = 0.2
+dna_cost = 5
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("mesh")
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("shape")

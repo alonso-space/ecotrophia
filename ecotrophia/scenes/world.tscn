@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://upsne7msuawl"]
 
-[ext_resource type="PackedScene" uid="uid://bhbmug28ij12m" path="res://scenes/player.tscn" id="1_player"]
+[ext_resource type="Script" uid="uid://d2i0o320hff4j" path="res://scripts/world.gd" id="1_rwgxs"]
+[ext_resource type="PackedScene" uid="uid://bhbmug28ij12m" path="res://scenes/player.tscn" id="2_4wyf3"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_a202f"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -13,13 +14,8 @@ sky_material = SubResource("ProceduralSkyMaterial_a202f")
 background_mode = 2
 sky = SubResource("Sky_noarx")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4xowi"]
-albedo_color = Color(0.1404718, 0.27090988, 0.51171875, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_4xowi"]
-size = Vector3(100, 1, 100)
-
-[node name="Node3D" type="Node3D" unique_id=1559638994]
+[node name="World" type="Node3D" unique_id=1559638994]
+script = ExtResource("1_rwgxs")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=611334301]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
@@ -28,9 +24,4 @@ shadow_enabled = true
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1528270691]
 environment = SubResource("Environment_a0tk4")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=295908359]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
-material_override = SubResource("StandardMaterial3D_4xowi")
-mesh = SubResource("BoxMesh_4xowi")
-
-[node name="Player" parent="." instance=ExtResource("1_player")]
+[node name="Player" parent="." unique_id=282390171 instance=ExtResource("2_4wyf3")]

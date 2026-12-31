@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://bkwsrlbggph3" path="res://scenes/cell.tscn" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="mat"]
+albedo_color = Color(0.2, 0.45, 0.9, 1)
+
+[sub_resource type="BoxMesh" id="mesh"]
+material = SubResource("mat")
+
+[node name="Muscle" instance=ExtResource("1")]
+speed = 1.0
+agility = 15.0
+energy_consumption = 0.4
+dna_cost = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("mesh")
