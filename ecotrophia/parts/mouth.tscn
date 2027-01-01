@@ -10,12 +10,18 @@ albedo_color = Color(0.95, 0.8, 0.15, 1)
 material = SubResource("mat")
 
 [sub_resource type="BoxShape3D" id="shape"]
-size = Vector3(1.2, 1.2, 1.2)
+size = Vector3(1, 1, 1)
 
 [node name="Mouth" unique_id=531099402 instance=ExtResource("1")]
 script = ExtResource("2")
+hp = 25
 speed = -1
 turning = -1
+acceleration = -1
+deceleration = -1
+consumption = 1
+strength = 1
+dna = 1
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." index="0" unique_id=809609568]
 mesh = SubResource("mesh")

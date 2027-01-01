@@ -9,11 +9,14 @@ albedo_color = Color(0.2, 0.45, 0.9, 1)
 material = SubResource("mat")
 
 [node name="Muscle" unique_id=1017726318 instance=ExtResource("1")]
-hp = 2.0
-speed = 1.0
-agility = 2.0
-energy_consumption = 2.0
-energy = 0.0
+hp = 25
+speed = 1
+turning = 2
+acceleration = 1
+deceleration = 1
+consumption = 2
+strength = 2
+dna = 1
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." index="0" unique_id=845123873]
 mesh = SubResource("mesh")

@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://bkwsrlbggph3" path="res://scenes/cell.tscn" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="mat"]
+albedo_color = Color(0.93, 0.95, 1, 1)
+
+[sub_resource type="BoxMesh" id="mesh"]
+material = SubResource("mat")
+
+[sub_resource type="StandardMaterial3D" id="mat_pupil"]
+albedo_color = Color(0.05, 0.05, 0.08, 1)
+
+[sub_resource type="CylinderMesh" id="pupil"]
+material = SubResource("mat_pupil")
+top_radius = 0.22
+bottom_radius = 0.22
+height = 0.1
+
+[node name="Eye" instance=ExtResource("1")]
+hp = 25
+consumption = 1
+vision = 10
+dna = 1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("mesh")
+
+[node name="Pupil" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+mesh = SubResource("pupil")

@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dtmfob2sbvn4a" path="res://scenes/creature.tscn" id="1_creat"]
 [ext_resource type="Script" uid="uid://c0nlprdr41fef" path="res://scripts/player_controller.gd" id="2_g2els"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="3_hud"]
 
 [node name="Player" unique_id=1594218302 instance=ExtResource("1_creat")]
 
@@ -10,3 +11,6 @@ current = true
 
 [node name="PlayerController" type="Node" parent="." index="1" unique_id=1205148205]
 script = ExtResource("2_g2els")
+
+[node name="Hud" type="CanvasLayer" parent="."]
+script = ExtResource("3_hud")
